@@ -1,0 +1,13 @@
+INVOICE
+Vendor: Harbor IT Solutions
+Invoice No: INV-2026-005
+Issue Date: 2026-12-05
+Due Date: 2027-01-04
+PO Reference: PO-1005
+Currency: USD
+Bill To: Northgate Labs (Pvt) Ltd
+Line Items:
+- Managed support hours | Qty 15 | Unit 50.00 | Amount 750.00
+Subtotal: $750.00
+Tax (10%): $75.00
+Total Due: $825.00

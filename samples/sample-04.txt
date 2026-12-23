@@ -1,0 +1,12 @@
+CedarWorks Studio
+INVOICE
+Invoice #: INV-2026-004
+Date: 2026-12-04   Due: 2027-01-03
+PO: PO-1004
+Currency: USD
+Items:
+Brand identity design — 1 × $1,500.00 = $1,500.00
+Landing page build — 1 × $500.00 = $500.00
+Subtotal: $2,000.00
+Tax (10%): $200.00
+Grand Total: $2,200.00

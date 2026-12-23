@@ -1,0 +1,12 @@
+INVOICE
+Vendor: Acme Cloud Services
+Invoice No: INV-2026-010
+Issue Date: 2026-12-09
+Due Date: 2027-01-08
+PO Reference: PO-1009
+Currency: USD
+Bill To: Northgate Labs (Pvt) Ltd
+Line Items:
+- Cloud storage overage | Qty 1 | Unit 1,000.00 | Amount 1,000.00
+Subtotal: $1,000.00
+Total Due: $1,100.00

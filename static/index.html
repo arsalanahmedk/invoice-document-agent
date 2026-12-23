@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledgerline — Invoice Exception Agent</title>
+<meta name="description" content="Agentic invoice processing: strict-schema extraction, validation, straight-through approval and a human exception queue with full audit trail.">
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Cpath d='M9 8h14M9 16h14M9 24h8' stroke='%2338bdf8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="20" height="20"><path d="M7 8h18M7 16h18M7 24h10" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+      </span>
+      <span class="brand-text">Ledgerline<small>Invoice Exception Agent</small></span>
+    </div>
+
+    <nav class="nav" aria-label="Primary">
+      <button class="nav-item is-active" data-view="overview">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Overview
+      </button>
+      <button class="nav-item" data-view="documents">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+        Documents
+        <span class="nav-count" id="nav-doc-count">15</span>
+      </button>
+      <button class="nav-item" data-view="exceptions">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4M12 17.5v.5"/></svg>
+        Exception queue
+        <span class="nav-count nav-count--alert" id="nav-exc-count">8</span>
+      </button>
+      <button class="nav-item" data-view="audit">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        Audit trail
+      </button>
+      <button class="nav-item" data-view="settings">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </button>
+    </nav>
+
+    <div class="sidebar-card">
+      <p class="sidebar-card-title"><span class="pulse" aria-hidden="true"></span>Agent pipeline</p>
+      <ol class="pipeline">
+        <li>Extract to strict schema</li>
+        <li>Validate totals · tax · PO · duplicates</li>
+        <li>Auto-approve clean documents</li>
+        <li>Route problems to a human</li>
+      </ol>
+      <p class="sidebar-note" id="mode-note">Extraction: local rules (no API key). Fictional sample data.</p>
+    </div>
+
+    <p class="sidebar-foot">Built by Arsalan Ahmed Khan<br>FastAPI · Python · document AI</p>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>Invoice processing</h1>
+        <p class="topbar-sub">Clean invoices approve themselves. Problems land in your queue with a reason.</p>
+        <p class="mode-badges" aria-label="Current mode">
+          <span class="mode-badge" id="badge-extraction">Extraction: Local rules</span>
+          <span class="mode-badge" id="badge-database">Database: In-memory</span>
+        </p>
+      </div>
+      <div class="topbar-actions">
+        <label class="search">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" type="search" placeholder="Search vendor, invoice, PO…" aria-label="Search documents">
+        </label>
+        <button class="btn btn--ghost" id="reset-btn" type="button">Reset samples</button>
+        <button class="btn btn--primary" id="upload-btn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 20h16"/></svg>
+          Upload invoice
+        </button>
+        <input id="file-input" type="file" accept=".pdf,.txt,.md" hidden>
+      </div>
+    </header>
+
+    <section class="metrics" aria-label="Key metrics">
+      <article class="metric">
+        <p class="metric-label">Straight-through rate</p>
+        <p class="metric-value" id="m-stp">—</p>
+        <p class="metric-sub" id="m-stp-sub">auto-approved, no human touch</p>
+        <div class="meter"><span id="m-stp-bar"></span></div>
+      </article>
+      <article class="metric">
+        <p class="metric-label">Field accuracy <span class="metric-tag">samples</span></p>
+        <p class="metric-value" id="m-acc">—</p>
+        <p class="metric-sub">extracted vs ground truth, seeded set</p>
+        <div class="meter"><span id="m-acc-bar"></span></div>
+      </article>
+      <article class="metric">
+        <p class="metric-label">Avg processing time</p>
+        <p class="metric-value" id="m-time">—</p>
+        <p class="metric-sub">extract + validate, per document</p>
+        <div class="meter meter--plain"><span></span></div>
+      </article>
+      <article class="metric">
+        <p class="metric-label">Approved value</p>
+        <p class="metric-value" id="m-value">—</p>
+        <p class="metric-sub" id="m-value-sub">across approved documents</p>
+        <div class="meter meter--plain"><span></span></div>
+      </article>
+    </section>
+
+    <section class="dropzone" id="dropzone" aria-label="Upload invoice">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 16V5m0 0 4 4m-4-4L8 9"/><path d="M3 17v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/></svg>
+      <div>
+        <p class="dropzone-title">Drop a PDF or .txt invoice here</p>
+        <p class="dropzone-sub">The agent extracts, validates and either approves it or queues it with reason codes.
+          <button class="link-btn" id="paste-toggle" type="button">Or paste invoice text</button></p>
+      </div>
+    </section>
+    <section class="paste-box" id="paste-box" hidden>
+      <textarea id="paste-text" rows="9" placeholder="INVOICE&#10;Vendor: Acme Cloud Services&#10;Invoice No: INV-2026-200&#10;…"></textarea>
+      <div class="paste-actions">
+        <button class="btn btn--ghost" id="paste-cancel" type="button">Cancel</button>
+        <button class="btn btn--primary" id="paste-submit" type="button">Process invoice</button>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel docs-panel" id="documents-panel" aria-label="Documents">
+        <div class="panel-head">
+          <h2 id="docs-title">Documents</h2>
+          <div class="filter-tabs" role="tablist" aria-label="Filter by status">
+            <button class="tab is-active" data-filter="all" type="button">All</button>
+            <button class="tab" data-filter="auto_approved" type="button">Auto-approved</button>
+            <button class="tab" data-filter="exception" type="button">Exceptions</button>
+            <button class="tab" data-filter="approved" type="button">Approved</button>
+            <button class="tab" data-filter="rejected" type="button">Rejected</button>
+          </div>
+        </div>
+        <div class="reason-strip" id="reason-strip" aria-label="Exceptions by reason"></div>
+        <ul class="doc-list" id="doc-list"></ul>
+        <p class="empty" id="doc-empty" hidden>No documents match this view.</p>
+      </section>
+
+      <section class="panel detail-panel" id="detail-panel" aria-label="Document detail">
+        <div id="detail-empty" class="detail-empty">
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>
+          <p>Select a document to see extracted fields beside the source, fix exceptions inline, and read its audit trail.</p>
+        </div>
+        <div id="detail" hidden></div>
+      </section>
+    </div>
+
+    <section class="panel settings-panel" id="settings-panel" aria-label="Settings">
+      <div class="panel-head">
+        <h2>Settings</h2>
+        <span class="mode-badge" id="settings-mode-badge">Extraction: Local rules</span>
+      </div>
+      <div class="settings-grid">
+        <div class="settings-col">
+          <h3>Gemini extraction <span class="settings-optional">(optional)</span></h3>
+          <p class="settings-text">Paste a Gemini API key to switch extraction from local
+            rules to Gemini, with automatic local fallback if a call fails. The method used
+            is labelled on every document; validation, exception and audit rules do not change.</p>
+          <p class="settings-status" id="key-status">No key set — local-rules extraction.</p>
+          <label class="settings-label" for="gemini-key-input">Gemini API key</label>
+          <input id="gemini-key-input" type="password" autocomplete="off" spellcheck="false"
+                 placeholder="Paste key to save or test">
+          <div class="settings-actions">
+            <button class="btn btn--ghost" id="key-clear-btn" type="button">Clear</button>
+            <button class="btn btn--ghost" id="key-test-btn" type="button">Test key</button>
+            <button class="btn btn--primary" id="key-save-btn" type="button">Save key</button>
+          </div>
+          <p class="settings-result" id="key-result" role="status" aria-live="polite" hidden></p>
+        </div>
+        <div class="settings-col">
+          <h3>Database</h3>
+          <p class="settings-text" id="database-status">In-memory — documents reset to the
+            15 samples on restart. Set <code>DATABASE_URL</code> (e.g. a free Neon Postgres)
+            on the server to persist documents, decisions and the audit trail.</p>
+          <div class="security-note">
+            <h4>Security note</h4>
+            <p>A key saved here is kept in <strong>server memory only</strong> — never written
+              to disk or the database, never logged, and only ever shown masked
+              (••••last4). It is lost when the server restarts; use the
+              <code>GEMINI_API_KEY</code> environment variable for a durable key.
+              On a public demo anyone could change these settings, so
+              <strong>self-host for real use</strong> and never paste a key you
+              cannot afford to rotate.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Honest scope: local mode parses PDF text + labelled fields with rules — it is not OCR.
+      Add a Gemini key in Settings (server memory only) or set <code>GEMINI_API_KEY</code>
+      to switch extraction to Gemini with local fallback.
+      All sample companies and amounts are fictional.</p>
+    </footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

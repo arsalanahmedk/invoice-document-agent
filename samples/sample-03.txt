@@ -1,0 +1,14 @@
+INVOICE
+Vendor: BluePeak Logistics
+Invoice No: INV-2026-003
+Issue Date: 2026-12-03
+Due Date: 2027-01-02
+PO Reference: PO-1003
+Currency: USD
+Bill To: Northgate Labs (Pvt) Ltd
+Line Items:
+- Freight — Lahore to Karachi | Qty 1 | Unit 1,200.00 | Amount 1,200.00
+- Warehousing (weekly) | Qty 2 | Unit 100.00 | Amount 200.00
+Subtotal: $1,400.00
+Tax (10%): $140.00
+Total Due: $1,540.00

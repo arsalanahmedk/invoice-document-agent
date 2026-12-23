@@ -1,0 +1,13 @@
+INVOICE
+Vendor: Vertex Components
+Invoice No: INV-2026-007
+Issue Date: 2026-12-07
+Due Date: 2027-01-06
+PO Reference: PO-1007
+Currency: USD
+Bill To: Northgate Labs (Pvt) Ltd
+Line Items:
+- Sensor modules | Qty 40 | Unit 30.00 | Amount 1,200.00
+Subtotal: $1,200.00
+Tax (10%): $120.00
+Total Due: $1,420.00

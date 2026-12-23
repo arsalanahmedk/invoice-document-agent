@@ -1,0 +1,12 @@
+Northwind Office Supply
+INVOICE
+Invoice #: INV-2026-002
+Date: 2026-12-02   Due: 2026-12-30
+PO: PO-1002
+Currency: USD
+Items:
+A4 paper cases — 10 × $18.00 = $180.00
+Toner cartridges — 3 × $50.00 = $150.00
+Subtotal: $330.00
+Tax (10%): $33.00
+Grand Total: $363.00

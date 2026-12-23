@@ -1,0 +1,14 @@
+INVOICE
+Vendor: Northwind Office Supply
+Invoice No: INV-2026-012
+Issue Date: 2026-12-11
+Due Date: 2027-01-10
+PO Reference: PO-1010
+Currency: USD
+Bill To: Northgate Labs (Pvt) Ltd
+Line Items:
+- Desk chairs | Qty 4 | Unit 80.00 | Amount 320.00
+- Monitor arms | Qty 2 | Unit 40.00 | Amount 80.00
+Subtotal: $450.00
+Tax (10%): $45.00
+Total Due: $495.00

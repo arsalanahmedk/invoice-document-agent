@@ -1,0 +1,10 @@
+QuickFix Traders
+INVOICE
+Invoice #: QF-8841
+Date: 2026-12-10   Due: 2027-01-09
+Currency: USD
+Items:
+Laptop repairs — 3 × $120.00 = $360.00
+Subtotal: $360.00
+Tax (10%): $36.00
+Grand Total: $396.00

@@ -1,0 +1,12 @@
+INVOICE
+Vendor: Summit Print Co
+Invoice No: INV-2026-015
+Issue Date: 2026-12-13
+Due Date: 2027-01-12
+PO Reference: PO-1014
+Currency: EUR
+Line Items:
+- Exhibition stand graphics | Qty 1 | Unit 540.00 | Amount 540.00
+Subtotal: 540.00 EUR
+VAT (10%): 54.00 EUR
+Total Due: 594.00 EUR

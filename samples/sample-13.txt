@@ -1,0 +1,11 @@
+BluePeak Logistics
+INVOICE
+Invoice #: INV-2026-013
+Date: 2026-12-20   Due: 2026-12-01
+PO: PO-1011
+Currency: USD
+Items:
+Last-mile delivery runs — 17 × $50.00 = $850.00
+Subtotal: $850.00
+Tax (10%): $85.00
+Grand Total: $935.00

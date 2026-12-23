@@ -1,0 +1,12 @@
+Summit Print Co
+INVOICE
+Invoice #: INV-2026-006
+Date: 2026-12-06   Due: 2027-01-05
+PO: PO-1006
+Currency: USD
+Items:
+Event banners — 4 × $90.00 = $360.00
+Flyers (5,000 pcs) — 1 × $120.00 = $120.00
+Subtotal: $480.00
+Tax (10%): $48.00
+Grand Total: $528.00

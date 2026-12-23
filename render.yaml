@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: invoice-document-agent
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      # Both optional. DATABASE_URL: Neon Postgres connection string —
+      # unset = in-memory. GEMINI_API_KEY: unset = local-rules extraction
+      # (a key can also be pasted in the Settings panel; memory only).
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

@@ -1,0 +1,13 @@
+INVOICE
+Vendor: CedarWorks Studio
+Invoice No: INV-2026-014
+Issue Date: 2026-12-12
+Due Date: 2027-01-11
+PO Reference: PO-1012
+Currency: USD
+Bill To: Northgate Labs (Pvt) Ltd
+Line Items:
+- Product photography day | Qty 2 | Unit 850.00 | Amount 1,700.00
+Subtotal: $1,700.00
+Tax (10%): $120.00
+Total Due: $1,820.00

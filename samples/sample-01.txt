@@ -1,0 +1,13 @@
+INVOICE
+Vendor: Acme Cloud Services
+Invoice No: INV-2026-001
+Issue Date: 2026-12-01
+Due Date: 2026-12-31
+PO Reference: PO-1001
+Currency: USD
+Bill To: Northgate Labs (Pvt) Ltd
+Line Items:
+- Cloud hosting — production | Qty 2 | Unit 450.00 | Amount 900.00
+Subtotal: $900.00
+Tax (10%): $90.00
+Total Due: $990.00

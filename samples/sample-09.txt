@@ -1,0 +1,11 @@
+Lumen Facilities
+INVOICE
+Invoice #: INV-2026-009
+Date: 2026-12-08   Due: 2027-01-07
+PO: PO-1008
+Currency: USD
+Items:
+Office cleaning (monthly) — 1 × $700.00 = $700.00
+Subtotal: $700.00
+Tax (10%): $70.00
+Grand Total: $770.00
